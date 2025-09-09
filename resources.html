@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Student Resources | Learnoford</title>
+    <meta name="description" content="Download free resources for Ugandan university students - past papers, templates, study guides, and productivity tools.">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Free Student Resources | Learnoford">
+    <meta property="og:description" content="Essential tools for Ugandan students to excel academically and build skills">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://learnoford.ug/resources">
+    <meta property="og:image" content="https://learnoford.ug/images/resources-preview.jpg">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --primary: #2563eb;       /* Vibrant blue */
+            --primary-light: #3b82f6;
+            --secondary: #7c3aed;     /* Purple */
+            --accent: #f59e0b;        /* Golden yellow */
+            --dark: #1e293b;          /* Dark blue */
+            --darker: #0f172a;
+            --light: #f8fafc;         /* Off-white */
+            --gray: #94a3b8;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-accent: linear-gradient(135deg, var(--primary), var(--accent));
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .btn-accent {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== RESOURCE HERO ===== */
+        .resource-hero {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 8rem 0 4rem;
+            margin-top: 80px;
+        }
+
+        .resource-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* ===== RESOURCE CATEGORIES ===== */
+        .resource-categories {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 1000px;
+            margin: -3rem auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .category-tab {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-tab.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .category-tab:not(.active):hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        /* ===== RESOURCES GRID ===== */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+
+        .resource-image {
+            height: 180px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .resource-content {
+            padding: 1.5rem;
+        }
+
+        .resource-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .resource-meta i {
+            font-size: 0.8rem;
+        }
+
+        .resource-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .download-count {
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-bar {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid #e2e8f0;
+            font-size: 1rem;
+            padding-right: 3.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* ===== UNIVERSITY FILTER ===== */
+        .university-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .uni-filter-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .uni-filter-btn:hover, .uni-filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: 1rem;
+            margin: 4rem auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--darker);
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .newsletter {
+            margin-top: 1.5rem;
+        }
+
+        .newsletter-input {
+            display: flex;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-input button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input button:hover {
+            opacity: 0.9;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .resource-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .resources-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .resource-hero {
+                padding: 7rem 0 3rem;
+            }
+
+            .resource-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .resource-categories {
+                margin-top: -2rem;
+                padding: 1.5rem;
+            }
+
+            .category-tabs {
+                gap: 0.5rem;
+            }
+
+            .category-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .resource-hero {
+                padding: 6rem 0 2rem;
+                margin-top: 70px;
+            }
+
+            .resource-hero h1 {
+                font-size: 2rem;
+            }
+
+            .resource-hero p {
+                font-size: 1.1rem;
+            }
+
+            .resource-categories {
+                margin-top: -1.5rem;
+                padding: 1rem;
+            }
+
+            .resource-image {
+                height: 150px;
+            }
+
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnoford</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="resources.html" class="active">Resources</a>
+                <a href="blog.html">Blog</a>
+                <a href="earn.html">Earn</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== RESOURCE HERO ===== -->
+    <section class="resource-hero">
+        <div class="container">
+            <h1>Free Student Resources</h1>
+            <p>Download high-quality academic materials, templates, and tools to boost your university experience</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search resources (past papers, templates, guides...)">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESOURCE CATEGORIES ===== -->
+    <div class="container">
+        <div class="resource-categories">
+            <div class="category-tabs">
+                <div class="category-tab active">All Resources</div>
+                <div class="category-tab">Past Papers</div>
+                <div class="category-tab">Study Guides</div>
+                <div class="category-tab">Templates</div>
+                <div class="category-tab">Productivity</div>
+                <div class="category-tab">Freelancing</div>
+            </div>
+
+            <div class="university-filter">
+                <div class="uni-filter-btn active">All Universities</div>
+                <div class="uni-filter-btn">Makerere</div>
+                <div class="uni-filter-btn">Kyambogo</div>
+                <div class="uni-filter-btn">MUBS</div>
+                <div class="uni-filter-btn">MUST</div>
+                <div class="uni-filter-btn">Other</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RESOURCES GRID ===== -->
+    <section class="container">
+        <div class="resources-grid">
+            <!-- Resource 1 -->
+            <div class="resource-card">
+                <div class="resource-image" style="background: linear-gradient(135deg, #3b82f6, #6366f1)">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="resource-content">
+                    <div class="resource-meta">
+                        <span><i class="fas fa-university"></i> Makerere</span>
+                        <span><i class="fas fa-tag"></i> Past Paper</span>
+                    </div>
+                    <h3>Computer Science Past Papers (2020-2023)</h3>
+                    <p>Complete collection of exam papers for Computer Science students at Makerere University.</p>
+                    <div class="resource-actions">
+                        <div class="download-count">
+                            <i class="fas fa-download"></i> 1,245
+                        </div>
+                        <a href="#" class="btn btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource 2 -->
+            <div class="resource-card">
+                <div class="resource-image" style="background: linear-gradient(135deg, #10b981, #3b82f6)">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="resource-content">
+                    <div class="resource-meta">
+                        <span><i class="fas fa-university"></i> Kyambogo</span>
+                        <span><i class="fas fa-tag"></i> Study Guide</span>
+                    </div>
+                    <h3>Engineering Mathematics Summary</h3>
+                    <p>Condensed formulas and problem-solving techniques for Engineering Mathematics courses.</p>
+                    <div class="resource-actions">
+                        <div class="download-count">
+                            <i class="fas fa-download"></i> 892
+                        </div>
+                        <a href="#" class="btn btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource 3 -->
+            <div class="resource-card">
+                <div class="resource-image" style="background: linear-gradient(135deg, #f59e0b, #f97316)">
+                    <i class="fas fa-table"></i>
+                </div>
+                <div class="resource-content">
+                    <div class="resource-meta">
+                        <span><i class="fas fa-university"></i> All</span>
+                        <span><i class="fas fa-tag"></i> Template</span>
+                    </div>
+                    <h3>Student Notion Template Pack</h3>
+                    <p>All-in-one Notion template for course tracking, assignments, and exam preparation.</p>
+                    <div class="resource-actions">
+                        <div class="download-count">
+                            <i class="fas fa-download"></i> 2,103
+                        </div>
+                        <a href="#" class="btn btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource 4 -->
+            <div class="resource-card">
+                <div class="resource-image" style="background: linear-gradient(135deg, #8b5cf6, #a855f7)">
+                    <i class="fas fa-file-word"></i>
+                </div>
+                <div class="resource-content">
+                    <div class="resource-meta">
+                        <span><i class="fas fa-university"></i> MUBS</span>
+                        <span><i class="fas fa-tag"></i> Past Paper</span>
+                    </div>
+                    <h3>Business Statistics (2018-2022)</h3>
+                    <p>Complete set of Business Statistics exam papers with model answers.</p>
+                    <div class="resource-actions">
+                        <div class="download-count">
+                            <i class="fas fa-download"></i> 756
+                        </div>
+                        <a href="#" class="btn btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource 5 -->
+            <div class="resource-card">
+                <div class="resource-image" style="background: linear-gradient(135deg, #ec4899, #d946ef)">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="resource-content">
+                    <div class="resource-meta">
+                        <span><i class="fas fa-university"></i> All</span>
+                        <span><i class="fas fa-tag"></i> Freelancing</span>
+                    </div>
+                    <h3>Freelance Proposal Templates</h3>
+                    <p>Professional templates for Upwork, Fiverr, and direct client proposals.</p>
+                    <div class="resource-actions">
+                        <div class="download-count">
+                            <i class="fas fa-download"></i> 1,532
+                        </div>
+                        <a href="#" class="btn btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource 6 -->
+            <div class="resource-card">
+                <div class="resource-image" style="background: linear-gradient(135deg, #14b8a6, #0d9488)">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="resource-content">
+                    <div class="resource-meta">
+                        <span><i class="fas fa-university"></i> All</span>
+                        <span><i class="fas fa-tag"></i> Productivity</span>
+                    </div>
+                    <h3>Exam Preparation Planner</h3>
+                    <p>Customizable study schedule and revision tracker for exam seasons.</p>
+                    <div class="resource-actions">
+                        <div class="download-count">
+                            <i class="fas fa-download"></i> 1,897
+                        </div>
+                        <a href="#" class="btn btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="container">
+        <div class="cta">
+            <h2>Want to Contribute Resources?</h2>
+            <p>Share your study materials and help fellow Ugandan students succeed. Earn rewards for quality contributions!</p>
+            <a href="contribute.html" class="btn btn-accent btn-lg">
+                <i class="fas fa-share-alt"></i> Submit Resources
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Learnoford</h3>
+                    <p>Empowering Ugandan students through education, skills, and income opportunities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Past Papers</a></li>
+                        <li><a href="#">Study Guides</a></li>
+                        <li><a href="#">Templates</a></li>
+                        <li><a href="#">Productivity Tools</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Earn</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Freelance Hub</a></li>
+                        <li><a href="#">Sell Your Notes</a></li>
+                        <li><a href="#">Tutoring</a></li>
+                        <li><a href="#">Digital Products</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for new resources and opportunities</p>
+                    <div class="newsletter">
+                        <div class="newsletter-input">
+                            <input type="email" placeholder="Your email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Learnoford. All rights reserved. Made with <i class="fas fa-heart" style="color: #ef4444;"></i> for Ugandan students.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Resource category tabs
+        const tabs = document.querySelectorAll('.category-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                // Here you would filter resources based on the selected category
+            });
+        });
+
+        // University filter buttons
+        const uniFilters = document.querySelectorAll('.uni-filter-btn');
+        uniFilters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                uniFilters.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // Here you would filter resources based on the selected university
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', function() {
+            alert('Mobile menu would open here in a full implementation');
+        });
+    </script>
+</body>
+</html>

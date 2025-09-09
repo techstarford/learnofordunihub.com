@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Ads & Earn | Learnoford</title>
+    <meta name="description" content="Earn money by viewing ads on Learnoford. Ugandan students can make extra income while studying.">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="View Ads & Earn | Learnoford">
+    <meta property="og:description" content="Make money by watching ads on Learnoford's platform">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://learnoford.ug/earn/ads">
+    <meta property="og:image" content="https://learnoford.ug/images/ads-earn-preview.jpg">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/assets/css/style.css">
+</head>
+<body>
+    <!-- ===== NAVBAR (Reusing your existing navbar) ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnoford</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/about.html">About</a>
+                <a href="/resources.html">Resources</a>
+                <a href="/blog.html">Blog</a>
+                <a href="/earn.html">Earn</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== ADS HERO ===== -->
+    <section class="ads-hero plans-hero">
+        <div class="container">
+            <h1>Earn by Viewing Ads</h1>
+             <p>Choose a plan, subscribe, and start earning money for every ad you watch</p>
+            <p>Watch short ads and earn money to support your education. The more ads you view, the more you earn!</p>
+            <!-- <div class="user-balance" style="background: rgba(255,255,255,0.2); display: inline-block; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; margin-bottom: 1.5rem;">
+                <i class="fas fa-wallet"></i> Your Balance: 15,000 UGX
+            </div> -->
+            <a href="#plans" class="btn btn-primary btn-lg">
+                <i class="fas fa-gem"></i> View Plans
+            </a>
+            <a href="ads-views.html" class="btn btn-primary btn-lg">
+                <i class="fas fa-play-circle"></i> Start Viewing Ads
+            </a>
+        </div>
+    </section>
+
+     <!-- ===== PLANS SECTION ===== -->
+    <section class="plans-section" id="plans">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ad Viewing Plans</h2>
+                <p>Select a plan based on how many ads you can view daily. More ads = More earnings!</p>
+            </div>
+
+            <div class="plans-grid">
+                <!-- BASIC PLAN -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Basic</h3>
+                        <div class="plan-price">200 UGX <span>per ad</span></div>
+                        <p class="plan-desc">Perfect for busy students</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>30 ads per day</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>6,000 UGX daily</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>180,000 UGX monthly</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mobile Money withdrawals</span>
+                        </div>
+                    </div>
+                    <div class="plan-cta">
+                        <button class="btn btn-secondary" onclick="selectPlan('basic')">
+                            Select Basic Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- POPULAR PLAN -->
+                <div class="plan-card popular">
+                    <div class="plan-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3 class="plan-name">Standard</h3>
+                        <div class="plan-price">220 UGX <span>per ad</span></div>
+                        <p class="plan-desc">Best value for students</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>60 ads per day</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>13,200 UGX daily</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>396,000 UGX monthly</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mobile Money withdrawals</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>+5% bonus earnings</span>
+                        </div>
+                    </div>
+                    <div class="plan-cta">
+                        <button class="btn btn-primary" onclick="selectPlan('standard')">
+                            Select Standard Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PREMIUM PLAN -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Premium</h3>
+                        <div class="plan-price">250 UGX <span>per ad</span></div>
+                        <p class="plan-desc">Maximum earnings potential</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>90 ads per day</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>22,500 UGX daily</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>675,000 UGX monthly</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mobile Money withdrawals</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>+10% bonus earnings</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Priority support</span>
+                        </div>
+                    </div>
+
+                    <div class="plan-cta">
+                        <button class="btn btn-secondary" onclick="selectPlan('premium')">
+                            Select Premium Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container" style="text-align: center; margin-top: 3rem;">
+            <button class="btn btn-primary btn-lg" onclick="openModal()">
+                <i class="fas fa-check-circle"></i> Subscribe Now
+            </button>
+        </div>
+        </div>
+    </section>
+
+    
+
+    <!-- ===== EARNINGS CALCULATOR ===== -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Earnings Calculator</h2>
+                <p>See how much you can earn based on your selected plan</p>
+            </div>
+
+            <div class="calculator-card">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="planSelect">Select Plan</label>
+                        <select id="planSelect" class="form-control" onchange="calculateEarnings()">
+                            <option value="basic">Basic (30 ads/day)</option>
+                            <option value="standard" selected>Standard (60 ads/day)</option>
+                            <option value="premium">Premium (90 ads/day)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="daysPerWeek">Days per Week</label>
+                        <input type="number" id="daysPerWeek" class="form-control" value="7" min="1" max="7" onchange="calculateEarnings()">
+                    </div>
+                </div>
+
+                <div class="calculator-results">
+                    <div class="result-row">
+                        <span>Ads per Day:</span>
+                        <span id="adsPerDay">60</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Rate per Ad:</span>
+                        <span id="ratePerAd">220 UGX</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Daily Earnings:</span>
+                        <span id="dailyEarnings">13,200 UGX</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Weekly Earnings:</span>
+                        <span id="weeklyEarnings">92,400 UGX</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Monthly Earnings:</span>
+                        <span id="monthlyEarnings">396,000 UGX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Get answers to common questions about our ad viewing plans</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(1)">
+                        <span>How do I get paid for viewing ads?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqAnswer1">
+                        <p>You earn money for every ad you view. Earnings accumulate in your Learnoford wallet and can be withdrawn via Mobile Money (MTN, Airtel) once you reach the minimum withdrawal threshold of 10,000 UGX.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(2)">
+                        <span>Can I change my plan later?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqAnswer2">
+                        <p>Yes! You can upgrade or downgrade your plan at any time from your account settings. Changes take effect immediately.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(3)">
+                        <span>What happens if I don't view all my daily ads?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqAnswer3">
+                        <p>Your daily ad limit resets at midnight. Unviewed ads don't carry over, but you can always view fewer ads than your plan allows without penalty.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(4)">
+                        <span>Are there any hidden fees?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faqAnswer4">
+                        <p>No hidden fees! We only deduct a small 5% processing fee on withdrawals to cover Mobile Money transaction costs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ADS BENEFITS ===== -->
+    <section class="ads-benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why View Ads on Learnoford?</h2>
+                <p>Earn money while supporting businesses and your education</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Easy Earnings</h3>
+                    <p>Get paid just for watching short ads. No special skills required - perfect for busy students.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>View ads anytime, anywhere on your smartphone during breaks between classes.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Bonus Rewards</h3>
+                    <p>Earn extra for completing daily streaks and referring friends to the platform.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Quick Payouts</h3>
+                    <p>Withdraw your earnings via Mobile Money anytime with low minimum thresholds.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Support Education</h3>
+                    <p>50% of ad revenue funds free educational resources for Ugandan students.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe & Secure</h3>
+                    <p>We carefully vet all advertisers to ensure appropriate content for students.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Start Earning Today</h2>
+                <p>Join thousands of Ugandan students who are funding their education by viewing ads on Learnoford</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="#viewer" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play"></i> View Ads Now
+                    </a>
+                    <a href="earn.html" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-search-dollar"></i> Other Earning Methods
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- CTA Section (Modified) -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Earning?</h2>
+            <p>Subscribe to a plan and begin watching ads today</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-lg" onclick="openModal()">
+                    <i class="fas fa-play"></i> Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Modal -->
+    <div class="modal" id="subscriptionModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <div class="tab-container">
+                <div class="tab active" onclick="openTab('login')">Login</div>
+                <div class="tab" onclick="openTab('signup')">Sign Up</div>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="tab-content show" id="loginTab">
+                <h3>Login to Subscribe</h3>
+                <form id="loginForm" style="margin-top: 1.5rem;">
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="tab-content" id="signupTab">
+                <h3>Create Account</h3>
+                <form id="signupForm" style="margin-top: 1.5rem;">
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone (Mobile Money)" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER (Reusing your existing footer) ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Learnoford</h3>
+                    <p>Empowering Ugandan students through education, skills, and income opportunities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="resources.html">Past Papers</a></li>
+                        <li><a href="resources.html">Study Guides</a></li>
+                        <li><a href="resources.html">Templates</a></li>
+                        <li><a href="resources.html">Productivity Tools</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Earn</h3>
+                    <ul class="footer-links">
+                        <li><a href="earn.html">Freelance Hub</a></li>
+                        <li><a href="earn-ads.html">View Ads</a></li>
+                        <li><a href="earn.html">Tutoring</a></li>
+                        <li><a href="earn.html">Digital Products</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Learnoford. All rights reserved. Made with <i class="fas fa-heart" style="color: #ef4444;"></i> for Ugandan students.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown timer for ads
+        function startAdTimer() {
+            let seconds = 30;
+            const timerElement = document.querySelector('.ad-timer');
+            
+            const timer = setInterval(() => {
+                seconds--;
+                timerElement.textContent = `0:${seconds < 10 ? '0' + seconds : seconds}`;
+                
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    timerElement.textContent = "Ad Complete!";
+                    timerElement.style.backgroundColor = "var(--success)";
+                    
+                    // Enable next ad button
+                    document.querySelector('.btn-next-ad').disabled = false;
+                }
+            }, 1000);
+        }
+        
+        // Initialize timer when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            startAdTimer();
+            
+            // Disable next ad button initially
+            document.querySelector('.btn-next-ad').disabled = true;
+            
+            // Simulate ad completion after timer ends
+            setTimeout(() => {
+                document.querySelector('.btn-next-ad').disabled = false;
+            }, 30000);
+        });
+        
+        // Navbar scroll effect (reusing your existing code)
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle (reusing your existing code)
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', function() {
+            alert('Mobile menu would open here in a full implementation');
+        });
+
+        // Modal Functions
+        function openModal() {
+            document.getElementById('subscriptionModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('subscriptionModal').style.display = 'none';
+        }
+        
+        function openTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('show');
+            });
+            
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.add('show');
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('subscriptionModal')) {
+                closeModal();
+            }
+        });
+        
+        // Form submissions
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Logged in! Redirecting to payment...');
+            // In reality: Process login → redirect to payment
+        });
+        
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Account created! Redirecting to plan selection...');
+            // In reality: Create account → redirect to payment
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Views | Learnoford - Earn by Viewing Ads</title>
+    <meta name="description" content="Choose an ad viewing plan and earn money daily. Perfect for Ugandan students looking for extra income.">
+    
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:title" content="Ad Plans | Learnoford">
+    <meta property="og:description" content="Earn money by watching ads. Select a plan: 30, 60, or 90 ads/day.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://learnoford.ug/ads-plans">
+    <meta property="og:image" content="https://learnoford.ug/images/ads-plans-preview.jpg">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --primary: #2563eb;       /* Vibrant blue */
+            --primary-light: #3b82f6;
+            --secondary: #7c3aed;     /* Purple */
+            --accent: #f59e0b;        /* Golden yellow */
+            --dark: #1e293b;          /* Dark blue */
+            --darker: #0f172a;
+            --light: #f8fafc;         /* Off-white */
+            --gray: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-accent: linear-gradient(135deg, var(--primary), var(--accent));
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .btn-accent {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== PLANS HERO ===== */
+        .plans-hero {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 7rem 0 3rem;
+            margin-top: 80px;
+        }
+
+        .plans-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .plans-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .user-balance {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+/* ==== ads view ==== */    
+.ad-viewer-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+        }
+        
+        .ad-display {
+            height: 60vh;
+            min-height: 400px;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .ad-content {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .ad-timer {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .ad-complete {
+            background: var(--success);
+        }
+        
+        .ad-controls {
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: var(--gradient);
+            border-radius: 50px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }    
+
+
+        /* ===== AD VIEWER SECTION ===== */
+.ad-viewer-section {
+  background: white;
+}
+
+.ad-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.ad-display {
+  height: 400px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ad-content {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.ad-timer {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.ad-controls {
+  padding: 2rem;
+  text-align: center;
+}
+
+.ad-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ad-stat {
+  text-align: center;
+}
+
+.ad-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.ad-stat-label {
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.earnings-summary {
+  background: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.earnings-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.earnings-row:last-child {
+  margin-bottom: 0;
+  padding-top: 1rem;
+  border-top: 1px dashed #e2e8f0;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.btn-ad-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  margin: 0 0.5rem;
+}
+
+.btn-next-ad {
+  background: var(--gradient);
+  color: white;
+  box-shadow: var(--shadow-xl);
+}
+
+.btn-next-ad:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+}
+
+.btn-skip-ad {
+  background: transparent;
+  color: var(--gray);
+  border: 2px solid var(--gray);
+}
+
+.btn-skip-ad:hover {
+  color: var(--dark);
+  border-color: var(--dark);
+}
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--darker);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .plans-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .plans-hero {
+                padding: 6rem 0 2.5rem;
+            }
+
+            .plans-hero h1 {
+                font-size: 2rem;
+            }
+
+            .plans-hero p {
+                font-size: 1.1rem;
+            }
+
+            .plan-header {
+                padding: 1.5rem;
+            }
+
+            .plan-features {
+                padding: 1rem 1.5rem;
+            }
+
+            .plan-cta {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .plans-hero {
+                padding: 5rem 0 2rem;
+                margin-top: 70px;
+            }
+
+            .plans-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .user-balance {
+                padding: 0.4rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnoford</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="resources.html">Resources</a>
+                <a href="blog.html">Blog</a>
+                <a href="earn.html">Earn</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-cta">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== PLANS HERO ===== -->
+    <section class="plans-hero">
+        <div class="container">
+            <h1>Choose Your Ad Plan</h1>
+            <p>Earn money daily by watching ads. Select a plan that fits your schedule and maximize your earnings.</p>
+            <div class="user-balance">
+                <i class="fas fa-wallet"></i> Your Balance: <span id="userBalance">15,000 UGX</span>
+            </div>
+            <a href="#plans" class="btn btn-primary btn-lg">
+                <i class="fas fa-arrow-down"></i> View Plans
+            </a>
+        </div>
+    </section>
+
+   <!-- Ad Viewer Section -->
+    <section class="ad-viewer-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ad Viewer</h2>
+                <p>Watch ads and earn money. Keep the tab open for continuous playback.</p>
+            </div>
+            
+            <div class="ad-viewer-container">
+                <div class="ad-display">
+                    <img src="https://via.placeholder.com/600x400?text=Advertisement+Loading..." class="ad-content" id="currentAd">
+                    <div class="ad-timer" id="adTimer">0:30</div>
+                </div>
+                
+                <div class="ad-controls">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="adsViewed">0</div>
+                            <div class="stat-label">Viewed Today</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="earnedToday">0 UGX</div>
+                            <div class="stat-label">Earned Today</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalEarned">15,000 UGX</div>
+                            <div class="stat-label">Total Balance</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button class="btn btn-primary" id="nextAdBtn" disabled>
+                            <i class="fas fa-forward"></i> Next Ad (Auto)
+                        </button>
+                        <button class="btn btn-secondary" onclick="location.href='earn-ads.html'">
+                            <i class="fas fa-chart-line"></i> Upgrade Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AD VIEWER SECTION ===== -->
+    <section class="ad-viewer-section" id="viewer">
+        <div class="container">
+            <div class="ad-container">
+                <div class="ad-display">
+                    <img src="https://via.placeholder.com/600x400?text=Advertisement+by+Partner" alt="Advertisement" class="ad-content">
+                    <div class="ad-timer">0:30</div>
+                </div>
+                <div class="ad-controls">
+                    <div class="ad-info">
+                        <div class="ad-stat">
+                            <div class="ad-stat-value">5/30</div>
+                            <div class="ad-stat-label">Ads Today</div>
+                        </div>
+                        <div class="ad-stat">
+                            <div class="ad-stat-value">200 UGX</div>
+                            <div class="ad-stat-label">Per Ad</div>
+                        </div>
+                        <div class="ad-stat">
+                            <div class="ad-stat-value">1,000 UGX</div>
+                            <div class="ad-stat-label">Earned Today</div>
+                        </div>
+                    </div>
+                    
+                    <div class="earnings-summary">
+                        <div class="earnings-row">
+                            <span>Ads Viewed Today:</span>
+                            <span>5</span>
+                        </div>
+                        <div class="earnings-row">
+                            <span>Rate per Ad:</span>
+                            <span>200 UGX</span>
+                        </div>
+                        <div class="earnings-row">
+                            <span>Estimated Daily Earnings:</span>
+                            <span>6,000 UGX</span>
+                        </div>
+                        <div class="earnings-row">
+                            <span>Estimated Monthly Earnings:</span>
+                            <span>180,000 UGX</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <button class="btn-ad-action btn-next-ad">
+                            <i class="fas fa-forward"></i> Next Ad
+                        </button>
+                        <button class="btn-ad-action btn-skip-ad">
+                            <i class="fas fa-step-forward"></i> Skip Ad
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section" style="background: var(--gradient-accent); color: white; text-align: center; padding: 5rem 0;">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Ready to Start Earning?</h2>
+            <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto 2rem; opacity: 0.9;">Join thousands of Ugandan students earning money through Learnoford's ad platform.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="signup.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Sign Up Free
+                </a>
+                <a href="earn.html" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-search-dollar"></i> Other Earning Methods
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Learnoford</h3>
+                    <p>Empowering Ugandan students through education, skills, and income opportunities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="resources.html">Past Papers</a></li>
+                        <li><a href="resources.html">Study Guides</a></li>
+                        <li><a href="resources.html">Templates</a></li>
+                        <li><a href="resources.html">Productivity Tools</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Earn</h3>
+                    <ul class="footer-links">
+                        <li><a href="earn.html">Freelance Hub</a></li>
+                        <li><a href="earn-ads.html">View Ads</a></li>
+                        <li><a href="earn.html">Tutoring</a></li>
+                        <li><a href="earn.html">Digital Products</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Learnoford. All rights reserved. Made with <i class="fas fa-heart" style="color: #ef4444;"></i> for Ugandan students.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', function() {
+            alert('Mobile menu would open here in a full implementation');
+        });
+
+        // Plan selection
+        function selectPlan(plan) {
+            alert(`You selected the ${plan} plan! Redirecting to signup...`);
+            // In a real implementation, this would save the selected plan and redirect
+            window.location.href = "signup.html?plan=" + plan;
+        }
+
+        // Earnings calculator
+        function calculateEarnings() {
+            const plan = document.getElementById('planSelect').value;
+            const daysPerWeek = parseInt(document.getElementById('daysPerWeek').value);
+            
+            let adsPerDay, ratePerAd;
+            
+            switch(plan) {
+                case 'basic':
+                    adsPerDay = 30;
+                    ratePerAd = 200;
+                    break;
+                case 'standard':
+                    adsPerDay = 60;
+                    ratePerAd = 220;
+                    break;
+                case 'premium':
+                    adsPerDay = 90;
+                    ratePerAd = 250;
+                    break;
+            }
+            
+            const dailyEarnings = adsPerDay * ratePerAd;
+            const weeklyEarnings = dailyEarnings * daysPerWeek;
+            const monthlyEarnings = dailyEarnings * 30;
+            
+            // Update UI
+            document.getElementById('adsPerDay').textContent = adsPerDay;
+            document.getElementById('ratePerAd').textContent = ratePerAd + ' UGX';
+            document.getElementById('dailyEarnings').textContent = dailyEarnings.toLocaleString() + ' UGX';
+            document.getElementById('weeklyEarnings').textContent = weeklyEarnings.toLocaleString() + ' UGX';
+            document.getElementById('monthlyEarnings').textContent = monthlyEarnings.toLocaleString() + ' UGX';
+        }
+
+        // FAQ toggle
+        function toggleFaq(id) {
+            const answer = document.getElementById('faqAnswer' + id);
+            answer.classList.toggle('show');
+            
+            const icon = answer.previousElementSibling.querySelector('i');
+            if (answer.classList.contains('show')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Initialize calculator on load
+        window.addEventListener('DOMContentLoaded', calculateEarnings);
+
+        // Ad Simulation
+        let secondsLeft = 30;
+        let adsViewed = 0;
+        let earnedToday = 0;
+        const ratePerAd = 220; // UGX
+        
+        function startAdTimer() {
+            const timerElement = document.getElementById('adTimer');
+            const progressBar = document.getElementById('progressBar');
+            const nextAdBtn = document.getElementById('nextAdBtn');
+            
+            // Reset UI
+            timerElement.textContent = `0:${secondsLeft < 10 ? '0' + secondsLeft : secondsLeft}`;
+            timerElement.classList.remove('ad-complete');
+            nextAdBtn.disabled = true;
+            
+            const timer = setInterval(() => {
+                secondsLeft--;
+                
+                // Update timer display
+                timerElement.textContent = `0:${secondsLeft < 10 ? '0' + secondsLeft : secondsLeft}`;
+                
+                // Update progress bar
+                const progressPercent = ((30 - secondsLeft) / 30) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                
+                // When ad completes
+                if (secondsLeft <= 0) {
+                    clearInterval(timer);
+                    timerElement.textContent = "Completed!";
+                    timerElement.classList.add('ad-complete');
+                    nextAdBtn.disabled = false;
+                    
+                    // Credit user
+                    adsViewed++;
+                    earnedToday += ratePerAd;
+                    
+                    // Update stats
+                    document.getElementById('adsViewed').textContent = adsViewed;
+                    document.getElementById('earnedToday').textContent = `${earnedToday.toLocaleString()} UGX`;
+                    
+                    // Auto-load next ad after 3 seconds
+                    setTimeout(loadNextAd, 3000);
+                }
+            }, 1000);
+        }
+        
+        function loadNextAd() {
+            // In reality: Fetch next ad from server
+            secondsLeft = 30;
+            document.getElementById('currentAd').src = `https://via.placeholder.com/600x400?text=Ad+${adsViewed + 1}`;
+            startAdTimer();
+        }
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            startAdTimer();
+            
+            // Next ad button
+            document.getElementById('nextAdBtn').addEventListener('click', loadNextAd);
+        });
+    </script>
+    </script>
+</body>
+</html>
